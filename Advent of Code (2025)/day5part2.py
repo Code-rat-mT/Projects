@@ -12,15 +12,12 @@ ranges = lines[:indexOfBlanck]
 
 intervals = []
 
-# Parse ranges into interval tuples
 for r in ranges:
     start, end = map(int, r.split("-"))
     intervals.append((start, end))
 
-# Sort intervals
 intervals.sort()
 
-# Merge overlapping or touching ranges
 merged = []
 for s, e in intervals:
     if not merged or s > merged[-1][1] + 1:
