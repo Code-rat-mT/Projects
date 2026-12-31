@@ -1,4 +1,4 @@
-#first step we will get the input from a text file
+#first step I get the input from a text fil
 filelocation = "day1Input.txt"
 rotations = [] #I make a list of the rotations and each line will be an element of the list
 
