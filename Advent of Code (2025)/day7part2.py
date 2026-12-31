@@ -1,28 +1,24 @@
 filelocation = "day7Input.txt"
 
-# Load grid
 grid = [list(line.strip("\n")) for line in open(filelocation)]
 rows = len(grid)
 cols = len(grid[0])
 
-# Find starting S
 for j in range(cols):
     if grid[0][j] == "S":
         start_col = j
 
-# Beam simulation
 from collections import deque
-beams = deque([(0, start_col)])  # starting row = 0
+beams = deque([(0, start_col)])  
 touched_splitters = set()
 
 while beams:
     r, c = beams.popleft()
 
-    # next position is one row down
     nr = r + 1
     nc = c
 
-    # Stop if out of bounds
+    
     if nr >= rows or nc < 0 or nc >= cols:
         continue
 
