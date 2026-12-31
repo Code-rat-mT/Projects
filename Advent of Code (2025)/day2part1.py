@@ -11,7 +11,7 @@ def checksequence(number):
     #I'll try all possible repetition counts (2 to L)
     for k in range(2, L + 1):
         if L % k != 0:
-            continue  # must divide evenly
+            continue  
 
         chunk_len = L // k
         chunk = s[:chunk_len]
