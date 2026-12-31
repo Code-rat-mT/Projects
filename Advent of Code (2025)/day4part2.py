@@ -29,10 +29,9 @@ running = True
 
 while running:
 
-    valid = 0               # <-- FIX: reset at start of loop
-    to_remove = []          # store which positions to delete
+    valid = 0               
+    to_remove = []          
 
-    # SCAN PHASE
     for i in range(rows):
         for j in range(cols):
 
@@ -53,20 +52,18 @@ while running:
                     to_remove.append((i, j))
                     #store each positiong to be removed in an array
 
-    # STOP CONDITION
     if valid == 0:
         running = False
         break
 
-    # OUTPUT
+    
     print("Forks to be lifted:", valid)
     totalvalid += valid
 
-    # REMOVAL PHASE
     for r, c in to_remove:
         positions[r][c] = "."
 
-    # PRINT GRID
+    
     for row in positions:
         print("".join(row))
     print()
