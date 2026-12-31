@@ -16,11 +16,10 @@ n = len(coords)
 if n == 0:
     raise SystemExit("No coordinates found in file.")
 
-# -----------------------------
-# 2) Build all pairs with squared distance
-# -----------------------------
+
+#Building all pairs with squared distance
+
 pairs = []
-# store (squared_distance, i, j) — sorting uses i/j as deterministic tie-breaker
 for (i, p1), (j, p2) in combinations(enumerate(coords), 2):
     dx = p1[0] - p2[0]
     dy = p1[1] - p2[1]
