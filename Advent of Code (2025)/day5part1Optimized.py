@@ -34,4 +34,3 @@ for value in availableIngs:
 print("number of fresh ingredients is ", fresh)
 
 
-# the above code is too slow
