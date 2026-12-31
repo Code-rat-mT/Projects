@@ -1,14 +1,9 @@
 from itertools import combinations
 
-# -----------------------------
-# Config
-# -----------------------------
-FILE = "day8Input.txt"        # change to your input file
-TARGET_CONNECTIONS = 10    # set to 10 to reproduce the example's "after 10 connections" behavior
 
-# -----------------------------
-# 1) Read coordinates
-# -----------------------------
+FILE = "day8Input.txt"        
+TARGET_CONNECTIONS = 10    
+
 coords = []
 with open(FILE, "r") as f:
     for line in f:
@@ -33,16 +28,13 @@ for (i, p1), (j, p2) in combinations(enumerate(coords), 2):
     dist2 = dx*dx + dy*dy + dz*dz
     pairs.append((dist2, i, j))
 
-pairs.sort(key=lambda x: (x[0], x[1], x[2]))  # deterministic sort
+pairs.sort(key=lambda x: (x[0], x[1], x[2]))
 
-# -----------------------------
-# 3) Union-Find (Disjoint Set)
-# -----------------------------
+
 parent = list(range(n))
 size = [1] * n
 
 def find(x):
-    # path compression
     while parent[x] != x:
         parent[x] = parent[parent[x]]
         x = parent[x]
@@ -52,16 +44,13 @@ def union(a, b):
     ra, rb = find(a), find(b)
     if ra == rb:
         return False
-    # union by size
     if size[ra] < size[rb]:
         ra, rb = rb, ra
     parent[rb] = ra
     size[ra] += size[rb]
     return True
 
-# -----------------------------
-# 4) Process pairs until TARGET_CONNECTIONS successful unions
-# -----------------------------
+
 connections = 0
 for dist2, a, b in pairs:
     if union(a, b):
@@ -69,9 +58,6 @@ for dist2, a, b in pairs:
     if connections >= TARGET_CONNECTIONS:
         break
 
-# -----------------------------
-# 5) Collect final component sizes
-# -----------------------------
 for i in range(n):
     parent[i] = find(i)
 
@@ -82,7 +68,6 @@ for i in range(n):
 
 sizes = sorted(comp_counts.values(), reverse=True)
 
-# Ensure we have at least three components (pad with 1s if necessary)
 while len(sizes) < 3:
     sizes.append(1)
 
